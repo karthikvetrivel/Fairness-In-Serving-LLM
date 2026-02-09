@@ -23,15 +23,15 @@ from slora.models.peft.lora_adapter import get_lora_config
 from slora.server.router.profiler import AlphaModel, BetaModel
 from slora.server.router.abort_req_queue import AbortReqQueue
 from slora.server.router.cluster_req_queue import ClusterReqQueue
-from slora.server.router.vtc_req_queue import VTCReqQueue
+from slora.server.fairness import FairReqQueue
 from slora.server.router.pets_req_queue import PETSReqQueue
 from slora.server.router.peft_req_queue import PEFTReqQueue
 
 
 def get_scheduler(input_params, adapter_dirs):
     if input_params.scheduler == "vtc_fair":
-        return VTCReqQueue(input_params.max_total_token_num, input_params.batch_max_tokens,
-                           input_params.running_max_req_size, adapter_dirs, input_params.fair_weights)
+        return FairReqQueue(input_params.max_total_token_num, input_params.batch_max_tokens,
+                            input_params.running_max_req_size, adapter_dirs, input_params.fair_weights)
     elif input_params.scheduler == "pets":
         return PETSReqQueue(input_params.max_total_token_num, input_params.batch_max_tokens,
                             input_params.running_max_req_size)
